@@ -1,0 +1,6 @@
+{
+  "name": "e-Ration India — National Digital Ration Management System",
+  "description": "Independent proposed digital ration management platform for beneficiary verification, configurable multi-state entitlement checks, subsidized commodity ordering, and demonstration QR PDF receipts.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
