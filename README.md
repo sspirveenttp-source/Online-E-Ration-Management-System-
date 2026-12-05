@@ -1,35 +1,57 @@
-# e-Ration India — National Digital Ration Management System
-
-> **Disclaimer:** Independent proposed digital ration management platform. Not an official government service. All ration card references, entitlements, pricing, OTP codes, and payment flows in this application are fictional demonstration data for prototype evaluation.
-
-## Overview
-**e-Ration India** is a responsive full-stack web application designed to demonstrate transparent digital access to Public Distribution System (PDS) workflows. It initializes with **Tamil Nadu (`TN`)** as the primary demonstration configuration while supporting configurable multi-state rules (`TN`, `MH`, `KA`) stored as data rather than hardcoded logic.
-
-## Folder Structure
-- `server.ts` — Express full-stack entrypoint with Helmet security headers, `/api` REST router, and Vite middleware.
-- `server/db/` — Persistent document store (`store.ts`) and multi-state demonstration seed data (`seed.ts`) covering all 14 domain collections (`users`, `beneficiaries`, `rationCards`, `states`, `districts`, `products`, `entitlementRules`, `inventory`, `orders`, `transactions`, `paymentRecords`, `receipts`, `complaints`, `auditLogs`).
-- `server/security/auth.ts` — `scrypt` password hashing, HMAC-SHA256 stateless Bearer token signing, role-based access control (`beneficiary` / `admin`), card/mobile masking, and Demo OTP challenge management.
-- `server/routes/api.ts` — Zod-validated REST APIs with rate limiting, monthly entitlement enforcement, inventory deduction, simulated payment sandbox, and admin management routes.
-- `shared/types.ts` — Shared TypeScript interfaces across frontend and backend.
-- `src/context/AppContext.tsx` — In-memory session management, hash routing, i18n (`EN` / `தமிழ்` / `हिन्दी`), and cart state.
-- `src/pages/` — Modular views for Homepage, Registration, Login/OTP, Identity Verification, Beneficiary Dashboard, Catalogue & Cart, Payment Sandbox, Transaction Confirmation, QR Receipt Verification, History, Help & Support, and Administration Console.
-- `src/utils/pdfReceipt.ts` — A4 PDF receipt generator using `jsPDF` and `qrcode` with explicit `DEMONSTRATION RECEIPT` markings.
-
-## Local Setup & Scripts
-1. Install dependencies:
-   ```bash
-   npm install
-   ```
-2. Copy `.env.example` to `.env` if you want to configure custom secrets:
-   - `SESSION_SECRET`: Optional HMAC signing secret (falls back to an ephemeral cryptographic key in memory if unset).
-   - `ADMIN_PASSCODE`: Optional administrator console passcode (if unset, use the first-run setup form in the Admin Console).
-   - `MONGODB_URI`: Optional MongoDB URI placeholder for external database deployment.
-3. Start development server on port `3000`:
-   ```bash
-   npm run dev
-   ```
-4. Type-check and build production bundle:
-   ```bash
-   npm run lint
-   npm run build
-   ```
+Rate limiting on API routes
+🧾 Receipts	Explicit DEMONSTRATION RECEIPT markings
+🌐 Multi-State & Multi-Language
+<div align="center">
+State	Code	Status
+🟢 Tamil Nadu	TN	Primary demo configuration
+🟢 Maharashtra	MH	Supported via data rules
+🟢 Karnataka	KA	Supported via data rules
+Language	Label
+English	EN
+Tamil	தமிழ்
+Hindi	हिन्दी
+</div>
+Entitlement rules, products, and pricing live in the data layer, so adding a new state means adding data — not changing code.
+⚙️ Local Setup & Scripts
+Prerequisites: Node.js 18+ and npm.
+1. Install dependencies
+bash
+npm install
+2. (Optional) Configure environment
+bash
+cp .env.example .env
+3. Start the development server on port 3000
+bash
+npm run dev
+Then open http://localhost:3000.
+4. Type-check and build the production bundle
+bash
+npm run lint
+npm run build
+🔑 Environment Variables
+Variable	Required	Description
+SESSION_SECRET	❌	HMAC signing secret. Falls back to an ephemeral in-memory cryptographic key if unset
+ADMIN_PASSCODE	❌	Admin console passcode. If unset, use the first-run setup form in the Admin Console
+MONGODB_URI	❌	Optional MongoDB URI placeholder for external database deployment
+🗺️ Roadmap
+[x] Multi-state rules as data (TN, MH, KA)
+[x] Demo OTP login & identity verification
+[x] Payment sandbox & QR receipts
+[x] Admin console with audit logs
+[x] English / தமிழ் / हिन्दी
+[ ] Full MongoDB adapter
+[ ] Offline-friendly PWA mode
+[ ] Voice-assisted navigation for accessibility
+[ ] More states and regional languages
+[ ] Automated test suite & CI
+🤝 Contributing
+Contributions, issues, and ideas are welcome.
+Fork the repository
+Create a branch: git checkout -b feature/your-feature
+Commit: git commit -m "Add your feature"
+Push: git push origin feature/your-feature
+Open a Pull Request
+<div align="center">
+Made with ❤️ for transparent public service delivery in India
+Independent prototype · Not affiliated with any government body · Fictional demonstration data only
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:f59e0b,50:15803d,100:0f766e&height=120&section=footer" alt="footer" width="100%"/> </div>
